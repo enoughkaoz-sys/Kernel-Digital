@@ -740,7 +740,7 @@
   let completedTasks = new Set();
   const TOTAL = 3;
 
-  // Cache static DOM elements to improve performance
+  // Cache static DOM elements globally to eliminate string-based querySelector lookup overhead during critical UI updates
   const DOM = {
     modalIcon: document.getElementById('modal-icon'),
     modalTitle: document.getElementById('modal-title'),
@@ -753,7 +753,11 @@
     btnUnlock: document.getElementById('btn-unlock'),
     previewArea: document.getElementById('preview-area'),
     unlockedArea: document.getElementById('unlocked-area'),
-    lockBox: document.getElementById('lock-box')
+    lockBox: document.getElementById('lock-box'),
+    // Cache specific elements within previewArea to avoid querySelector in doUnlock
+    previewText: document.querySelector('#preview-area .content-text'),
+    previewOverlay: document.querySelector('#preview-area .blur-overlay'),
+    previewTag: document.querySelector('#preview-area .tag')
   };
 
   function openModal(id) {
@@ -768,7 +772,7 @@
 
     DOM.modalSteps.innerHTML = t.steps.map((s, i) => `<li><span>${i+1}.</span>${s}</li>`).join('');
     DOM.modalBtnGo.onclick = () => {
-      window.open(t.link, '_blank');
+      window.open(t.link, '_blank', 'noopener,noreferrer');
       setTimeout(() => completeTask(), 3000); // auto-completa após 3s (simula retorno)
     };
     DOM.modalOverlay.classList.add('show');
@@ -808,9 +812,10 @@
 
     // Esconde o lock box, mostra conteúdo desbloqueado
     DOM.lockBox.style.display = 'none';
-    DOM.previewArea.querySelector('.content-text').style.filter = 'none';
-    DOM.previewArea.querySelector('.blur-overlay').style.display = 'none';
-    DOM.previewArea.querySelector('.tag').textContent = '✅ Desbloqueado';
+    // Use globally cached DOM elements to avoid layout thrashing and synchronous querySelector lookups
+    DOM.previewText.style.filter = 'none';
+    DOM.previewOverlay.style.display = 'none';
+    DOM.previewTag.textContent = '✅ Desbloqueado';
     DOM.unlockedArea.classList.add('show');
 
     // Scroll para o conteúdo

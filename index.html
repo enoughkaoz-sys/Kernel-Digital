@@ -694,7 +694,7 @@
   const tasks = {
     1: {
       icon: '🎵',
-      iconBg: 'background: rgba(0,229,255,0.15)',
+      iconBg: 'rgba(0,229,255,0.15)',
       title: 'Baixar TikTok ou Kwai',
       desc: 'Instale o app de vídeos parceiro pelo link abaixo e assista alguns minutos para confirmar.',
       steps: [
@@ -708,7 +708,7 @@
     },
     2: {
       icon: '🛒',
-      iconBg: 'background: rgba(255,59,107,0.15)',
+      iconBg: 'rgba(255,59,107,0.15)',
       title: 'Baixar App de Compras',
       desc: 'Baixe o app parceiro (Shopee, AliExpress, etc) e crie uma conta grátis.',
       steps: [
@@ -722,7 +722,7 @@
     },
     3: {
       icon: '🏦',
-      iconBg: 'background: rgba(255,215,0,0.15)',
+      iconBg: 'rgba(255,215,0,0.15)',
       title: 'Abrir Conta Digital',
       desc: 'Crie uma conta num banco parceiro de forma totalmente online e grátis.',
       steps: [
@@ -761,7 +761,10 @@
     currentTask = id;
     const t = tasks[id];
 
-    DOM.modalIcon.style.cssText = t.iconBg + '; width:72px;height:72px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 16px;';
+    // ⚡ Bolt Optimization: Replace inefficient cssText overwrite with targeted style updates.
+    // Overwriting cssText with hardcoded layout properties redundantly applies styles already handled by CSS classes
+    // and causes measurable layout recalculation overhead compared to single property updates.
+    DOM.modalIcon.style.background = t.iconBg;
     DOM.modalIcon.textContent = t.icon;
     DOM.modalTitle.textContent = t.title;
     DOM.modalDesc.textContent = t.desc;
